@@ -6,6 +6,16 @@ Our client-side scripts are written in pure Javascript, and located in `public/j
 
 ### `/login`
 
-### `/
+### `/recommender-dashboard`
+
+### `/template-dashboard`
+
+### `/template-editor`
+
+### `/form-entry`
+
+### `/form-completed`
+
+### `/letter-preview`
 
 ## Back-end (MongoDB)
