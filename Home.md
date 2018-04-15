@@ -1,4 +1,4 @@
-_CSCI 401 Spring 2018 Capstone Letter of Recommendation Generator Documentation_
+_CSCI 401 Spring 2018_
 
 ### Team
 * Brandon Cen (bcen@usc.edu)
