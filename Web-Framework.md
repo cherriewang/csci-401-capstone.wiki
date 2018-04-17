@@ -46,11 +46,11 @@ base64EncodedEmail = base64EncodedEmail.replace(/\+/g, '-').replace(/\//g, '_');
 
 ## Back-end (Node, Express, MongoDB)
 
-###Express
+### Express
 
 As stated above, this is a Node.js application. We used [Express.js](https://expressjs.com/) as our web framework and placed all routing Express files for our project in the `routes` directory. 
 
-###MongoDB
+### MongoDB
 We are using [MongoDB](https://www.mongodb.com/) for our database. MongoDB is a NoSQL database that takes a document-oriented approach to organize data. Instead of storing data in key-value pairs, data is stored in flexible JSON documents. We decided that this would be best for our project for two primary reasons, the first of which is that it is very easy to dynamically modify schemas without incurring any downtime or invalidating any existing data. This means that we can change the way we store our data as we see fit during the development process if we decide it would be better to take a different approach later on. The second reason we opted for MongoDB is because it makes it simple to store and combine data of varying and complex structure, which will allow us to represent data with complex JSON objects without worrying about how they will be stored.
 
 Our database stores four basic objects: Users, Templates, Forms, and Links. Users simply store references to the templates they have created and forms that have been generated from these templates that are sent out to recommendees. This data will be used in the corresponding dashboard to show recommenders the status of all active forms and allow them to view, edit, and create templates.
@@ -61,9 +61,9 @@ Forms (and their corresponding personalized links) will be created whenever an e
 
 Finally, links store the generated personalized links that are created for each form when it is sent out to the recommendee. The field “link” contains the text of the link and createdAt is used to keep track of expiry time for the link. This field does not represent a complex type, but instead is a simple type (Date) with additional options specified. The option “expires” tells Mongoose to remove this entry from the database 72 hours after creation. Setting “default” to Date.now will set “createdAt” to the current system time whenever a new link is added to the database. This will be used to check for collisions when we generate new personalized links.
 
-###Mongoose
+### Mongoose
 
 We are using [Mongoose](http://mongoosejs.com/) to provide object modeling and schema design. Mongoose allows developers to define schemas, which can be used to create models. These models can query for data within the database, create and modify documents in the database, and validate data added to the database. Mongoose schemas also allow developers to add functions to models, which can perform complex, chained queries. All of our object models are located in the `models` directory. The root level `db.js` file initializes Mongoose and exports it for use in the rest of the application. 
 
-###Passport
+### Passport
 Configuration files used for Passport are found in the `config` directory.
