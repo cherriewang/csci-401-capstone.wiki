@@ -18,6 +18,10 @@ The dashboard page that shows the available templates built for the recommender.
 
 ### `/template-editor`
 
+The template editor page allows the creation of a new template or the editing of a preexisting one. A template consists of a name, a boilerplate body, a set of questions with associated tags and fill-text (which are inserted into the body after form completion), and upload options for letterheads and footers. Questions can be in the form of a short answer Text question, a Radio Button question, or a Checkbox question*. Questions can be toggleable to be optional or required. Upon clicking the submit button (and passing validation checks for form completion), a POST request is sent to save the template and the user is redirected to template dashboard.
+
+*Because Checkbox questions can have multiple selections, each selection has its own tag and fill-text.
+
 ### `/form-entry`
 
 ### `/form-completed`
