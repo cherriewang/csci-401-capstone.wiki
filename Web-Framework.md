@@ -10,7 +10,7 @@ A sign-in page that is the default "index" of the web app and is the redirect if
 
 ### `/recommender-dashboard`
 
-The dashboard page that shows pending letters of recommendation. Each pending letter shows its completion status, what email it was sent to, and a deletion option. When a letter is completed, the recommender can also preview the letter (redirecting to letter-preview page) and download the letter as a pdf. Recommenders can also send new letter of recommendation forms after inputting a target email and a preexisting template to use.
+The dashboard page that shows pending letters of recommendation. Each pending letter shows its completion status, what email it was sent to, and a deletion option. When a letter is completed, the recommender can also preview the letter (redirecting to letter-preview page) and download the letter as a pdf. Recommenders can also send new letter of recommendation forms after inputting a target email and a preexisting template to use. A new page (/form-entry) is generated with URL parameters unique to the form.
 
 ### `/template-dashboard`
 
@@ -23,6 +23,22 @@ The template editor page allows the creation of a new template or the editing of
 *Because Checkbox questions can have multiple selections, each selection has its own tag and fill-text.
 
 ### `/form-entry`
+
+The form page for recipients to fill out, based off the template that the recommender chose when sending the initial email. The page contains a URL parameter that is unique to the form. The way this parameter is generated can be found in the recommender-dashboard route upon sending a form in a POST request:
+
+```
+email_lines.push('To: ' + toEmail);
+email_lines.push('Content-type: text/html;charset=iso-8859-1');
+email_lines.push('MIME-Version: 1.0');
+email_lines.push('Subject: Invitation to Fill Recommendation Letter Questionairre');
+email_lines.push('');
+var url = encodeURI('http://localhost:3000/form-entry/' + form.getLink());
+email_lines.push('<p>Please click the following questionairre <a href = "' + url + '">link.</a></p>');
+
+var email = email_lines.join('\r\n').trim();
+var base64EncodedEmail = new Buffer(email).toString('base64');
+base64EncodedEmail = base64EncodedEmail.replace(/\+/g, '-').replace(/\//g, '_');
+```
 
 ### `/form-completed`
 
