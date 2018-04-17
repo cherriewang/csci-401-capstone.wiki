@@ -42,7 +42,7 @@ base64EncodedEmail = base64EncodedEmail.replace(/\+/g, '-').replace(/\//g, '_');
 
 ### `/form-completed`
 
-A page that replaces form-entry when the form has been completed once.
+A page that replaces form-entry when the form has been completed once. A person who tries to access the link of a submitted form will be redirected to this page as well.
 
 ### `/letter-preview`
 
