@@ -6,9 +6,11 @@ Our client-side scripts are written in pure Javascript, and located in `public/j
 
 ### `/login`
 
-A Google Sign-in page that is the default "index" of the web app and is the redirect if a user tries to access any other route without getting an authorization token via Passport. A single "Log in with Google" button will redirect to a Google account login page. A successful login will redirect to the recommender dashboard.
+A sign-in page that is the default "index" of the web app and is the redirect if a user tries to access any other route without getting an authorization token via Passport. A single "Log in with Google" button will redirect to a Google account login page. A successful login will redirect to the recommender dashboard.
 
 ### `/recommender-dashboard`
+
+The dashboard page that shows pending letters of recommendation. Each pending letter shows its completion status, what email it was sent to, and a deletion option. When a letter is completed, the recommender can also preview the letter (redirecting to letter-preview page) and download the letter as a pdf.
 
 ### `/template-dashboard`
 
