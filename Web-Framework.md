@@ -42,7 +42,11 @@ base64EncodedEmail = base64EncodedEmail.replace(/\+/g, '-').replace(/\//g, '_');
 
 ### `/form-completed`
 
+A page that replaces form-entry when the form has been completed once.
+
 ### `/letter-preview`
+
+When a form has been completed, the letter can now be previewed. When rendered, the boilerplate body of the template is parsed twice, replacing discovered tags with the associated question answer's fill-text. The multiple parsing allows for recommenders to nest tags within the fill-texts of other questions. This page also allows for post-edits on the generated letter through a standard text-editor. Most functionality is client-side and would be found in `letter-preview.js` in `/public/javascripts`.
 
 ## Back-end (Node, Express, MongoDB)
 
