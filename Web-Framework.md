@@ -6,6 +6,8 @@ Our client-side scripts are written in pure Javascript, and located in `public/j
 
 ### `/login`
 
+A Google Sign-in page that is the default "index" of the web app and is the redirect if a user tries to access any other route without getting an authorization token via Passport. A single "Log in with Google" button will redirect to a Google account login page. A successful login will redirect to the recommender dashboard.
+
 ### `/recommender-dashboard`
 
 ### `/template-dashboard`
