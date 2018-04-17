@@ -10,9 +10,11 @@ A sign-in page that is the default "index" of the web app and is the redirect if
 
 ### `/recommender-dashboard`
 
-The dashboard page that shows pending letters of recommendation. Each pending letter shows its completion status, what email it was sent to, and a deletion option. When a letter is completed, the recommender can also preview the letter (redirecting to letter-preview page) and download the letter as a pdf.
+The dashboard page that shows pending letters of recommendation. Each pending letter shows its completion status, what email it was sent to, and a deletion option. When a letter is completed, the recommender can also preview the letter (redirecting to letter-preview page) and download the letter as a pdf. Recommenders can also send new letter of recommendation forms after inputting a target email and a preexisting template to use.
 
 ### `/template-dashboard`
+
+The dashboard page that shows the available templates built for the recommender. The dashboard allows editing of preexisting templates or creation of new ones.
 
 ### `/template-editor`
 
